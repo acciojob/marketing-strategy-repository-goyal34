@@ -1,0 +1,13 @@
+package com.example.CRUDAPI.repository;
+
+import com.example.CRUDAPI.entity.MarketingStrategy;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface MarketingStrategyRepository
+        extends JpaRepository<MarketingStrategy, String> {
+
+    List<MarketingStrategy>
+    findByBudgetBetween(double minBudget, double maxBudget);
+}
